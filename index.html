@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>How Much Gundeck Cares</title>
+
+<style>
+body{
+    margin:0;
+    background:#1b1b1b;
+    font-family:Arial,Helvetica,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    margin-bottom:40px;
+    font-size:40px;
+}
+
+.circle{
+    width:300px;
+    height:300px;
+    position:relative;
+}
+
+svg{
+    transform:rotate(-90deg);
+}
+
+.bg{
+    fill:none;
+    stroke:#555;
+    stroke-width:18;
+}
+
+.progress{
+    fill:none;
+    stroke:white;
+    stroke-width:18;
+    stroke-linecap:round;
+    stroke-dasharray:848;
+    stroke-dashoffset:848;
+}
+
+.center{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:52px;
+    font-weight:bold;
+}
+
+.shake{
+    animation:shake .08s infinite;
+}
+
+@keyframes shake{
+0%{transform:translate(0,0) rotate(0deg);}
+20%{transform:translate(-6px,4px) rotate(-2deg);}
+40%{transform:translate(6px,-4px) rotate(2deg);}
+60%{transform:translate(-5px,-3px) rotate(-3deg);}
+80%{transform:translate(5px,4px) rotate(3deg);}
+100%{transform:translate(0,0) rotate(0deg);}
+}
+
+.flash{
+    animation:flash .2s infinite;
+}
+
+@keyframes flash{
+0%{filter:drop-shadow(0 0 0 red);}
+50%{filter:drop-shadow(0 0 35px red);}
+100%{filter:drop-shadow(0 0 0 red);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>How Much Gundeck Cares</h1>
+
+<div class="circle" id="circle">
+
+<svg width="300" height="300">
+
+<circle
+class="bg"
+cx="150"
+cy="150"
+r="135"></circle>
+
+<circle
+class="progress"
+id="progress"
+cx="150"
+cy="150"
+r="135"></circle>
+
+</svg>
+
+<div class="center" id="percent">0%</div>
+
+</div>
+
+</div>
+
+<script>
+
+const progress=document.getElementById("progress");
+const text=document.getElementById("percent");
+const circle=document.getElementById("circle");
+
+const circumference=2*Math.PI*135;
+
+let percent=0;
+
+function animate(){
+
+circle.classList.remove("shake","flash");
+text.innerHTML="0%";
+
+progress.style.strokeDashoffset=circumference;
+
+percent=0;
+
+const duration=4000;
+const start=performance.now();
+
+function frame(now){
+
+let elapsed=now-start;
+let p=Math.min(elapsed/duration,1);
+
+percent=Math.floor(p*100);
+
+text.innerHTML=percent+"%";
+
+progress.style.strokeDashoffset=
+circumference-(circumference*p);
+
+if(p<1){
+requestAnimationFrame(frame);
+}
+else{
+
+setTimeout(()=>{
+
+text.innerHTML="0%";
+progress.style.strokeDashoffset=circumference;
+
+setTimeout(()=>{
+
+circle.classList.add("shake","flash");
+text.style.fontSize="90px";
+text.innerHTML="🖕";
+
+},3000);
+
+},50);
+
+}
+
+}
+
+requestAnimationFrame(frame);
+
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
